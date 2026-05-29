@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Pretties Meet 2026 – Programme Schedule</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #1a0530;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 32px 16px 48px;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    .pm-wrap {
+      width: 100%;
+      max-width: 560px;
+      background: linear-gradient(160deg, #2d0a4e 0%, #5a0e5a 40%, #8b1a4a 100%);
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 24px 80px rgba(180, 0, 120, 0.35);
+    }
+
+    .pm-wrap::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 260px; height: 260px;
+      background: radial-gradient(circle, rgba(255,105,180,0.25) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .pm-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -60px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(200,50,200,0.2) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .pm-header {
+      text-align: center;
+      padding: 40px 24px 30px;
+      position: relative;
+    }
+
+    .pm-butterfly {
+      position: absolute;
+      top: 18px; right: 22px;
+      font-size: 24px;
+      opacity: 0.6;
+      transform: rotate(15deg);
+    }
+    .pm-star-1 {
+      position: absolute;
+      top: 60px; left: 20px;
+      font-size: 16px;
+      opacity: 0.4;
+      color: #ff79c0;
+    }
+    .pm-star-2 {
+      position: absolute;
+      bottom: 80px; right: 16px;
+      font-size: 11px;
+      opacity: 0.3;
+      color: #ff79c0;
+    }
+
+    .pm-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1.5px solid rgba(255,180,220,0.4);
+      border-radius: 100px;
+      padding: 5px 18px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffb3d9;
+      margin-bottom: 16px;
+    }
+
+    .pm-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 700;
+      font-style: italic;
+      color: #fff;
+      line-height: 1.15;
+      margin: 0 0 8px;
+      text-shadow: 0 2px 20px rgba(255,80,160,0.4);
+    }
+
+    .pm-title span { color: #ff79c0; }
+
+    .pm-sub {
+      font-size: 14px;
+      color: rgba(255,220,240,0.75);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin: 0 0 22px;
+    }
+
+    .pm-info-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pm-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,180,220,0.3);
+      border-radius: 100px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffe0f0;
+    }
+
+    .pm-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255,121,192,0.6), rgba(255,200,100,0.5), rgba(255,121,192,0.6), transparent);
+      margin: 0 24px;
+    }
+
+    .pm-schedule {
+      padding: 16px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pm-section-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #ff79c0;
+      padding: 14px 4px 4px;
+    }
+
+    .pm-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,180,220,0.15);
+      border-radius: 14px;
+      padding: 12px 14px;
+      transition: background 0.2s;
+    }
+
+    .pm-row:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,121,192,0.35);
+    }
+
+    .pm-row.highlight {
+      background: rgba(255,121,192,0.12);
+      border-color: rgba(255,121,192,0.4);
+    }
+
+    .pm-row.break-row {
+      background: rgba(255,200,50,0.07);
+      border-color: rgba(255,200,100,0.3);
+    }
+
+    .pm-time-col {
+      min-width: 90px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding-top: 2px;
+    }
+
+    .pm-time-start {
+      font-size: 13px;
+      font-weight: 800;
+      color: #ff79c0;
+      line-height: 1;
+    }
+
+    .pm-time-end {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255,200,230,0.5);
+    }
+
+    .pm-dot-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 5px;
+      min-width: 16px;
+    }
+
+    .pm-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ff79c0;
+      border: 2px solid rgba(255,121,192,0.3);
+      flex-shrink: 0;
+    }
+
+    .pm-row.break-row .pm-dot { background: #ffd460; }
+
+    .pm-line {
+      flex: 1;
+      width: 1.5px;
+      background: rgba(255,121,192,0.2);
+      min-height: 16px;
+    }
+
+    .pm-content-col {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pm-activity {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.4;
+      margin-bottom: 3px;
+    }
+
+    .pm-activity em {
+      font-style: normal;
+      color: #ffce54;
+    }
+
+    .pm-facilitator {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255,200,230,0.65);
+    }
+
+    .pm-footer {
+      margin: 4px 18px 24px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,180,220,0.2);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pm-footer-icon { font-size: 28px; line-height: 1; }
+
+    .pm-footer-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255,220,240,0.85);
+      line-height: 1.6;
+    }
+
+    .pm-footer-text strong { color: #ffce54; }
+
+    .pm-wcf {
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255,200,240,0.4);
+      padding-bottom: 20px;
+    }
+
+    @media (max-width: 480px) {
+      .pm-title { font-size: 28px; }
+      .pm-time-col { min-width: 76px; }
+      .pm-chip { font-size: 11px; padding: 5px 11px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="pm-wrap">
+  <span class="pm-butterfly">🦋</span>
+  <span class="pm-star-1">✦</span>
+  <span class="pm-star-2">✦</span>
+
+  <div class="pm-header">
+    <div class="pm-badge">✨ A Christian Sisters Conference ✨</div>
+    <div class="pm-title">The Pretties Meet<br><span>2026</span></div>
+    <div class="pm-sub">Theme: My Girlie Vibes</div>
+    <div class="pm-info-row">
+      <div class="pm-chip">📅 Saturday, 30th May 2026</div>
+      <div class="pm-chip">🕘 9:00am – 5:00pm</div>
+      <div class="pm-chip">📍 Lecture Theatre, UniLag GH &amp; CC</div>
+    </div>
+  </div>
+
+  <div class="pm-divider"></div>
+
+  <div class="pm-schedule">
+
+    <div class="pm-section-label">🌸</div>
+
+    <div class="pm-row">
+      <div class="pm-time-col"><span class="pm-time-start">8:00am</span><span class="pm-time-end">– 9:30am</span></div>
+      <div class="pm-dot-col"><div class="pm-dot"></div><div class="pm-line"></div></div>
+      <div class="pm-content-col">
+        <div class="pm-activity">Arrival, Red Carpet, Camaraderie, Press, Photography &amp; Registration</div>
+        <div class="pm-facilitator">All attendees</div>
+      </div>
+    </div>
+
+    <div class="pm-row">
+      <div class="pm-time-col"><span class="pm-time-start">9:30am</span><span class="pm-time-end">– 10:00am</span></div>
+      <div class="pm-dot-col"><div class="pm-dot"></div><div class="pm-line"></div></div>
+      <div class="pm-content-col">
+        <div class="pm-activity">Opening</div>
+        <div class="pm-facilitator">Music Team</div>
+      </div>
+    </div>
+
+    <div class="pm-row">
+      <div class="pm-time-col"><span class="pm-time-start">10:00am</span><span class="pm-time-end">– 10:30am</span></div>
+      <div class="pm-dot-col"><div class="pm-dot"></div><div class="pm-line"></div></div>
+      <div class="pm-content-col">
+        <div class="pm-activity">Welcome, Guests Present, 1st Early Bird Draws &amp; Gift Presentation</div>
+        <div class="pm-facilitator">Moderator</div>
+      </div>
+    </div>
+
+    <div class="pm-row">
+      <div class="pm-time-col"><span class="pm-time-start">10:30am</span><span class="pm-time-end">– 10:50am</span></div>
+      <div class="pm-dot-col"><div class="pm-dot"></div><div class="pm-line"></div></div>
+      <div class="pm-content-col">
+        <div class="pm-activity">Chairperson's Opening Address</div>
+        <div class="pm-facilitator">Mummy Roseline Abaronye</div>
+      </div>
+    </div>
+
+    <div class="pm-row">
+      <div class="pm-time-col"><span class="pm-time-start">10:50am</span><span class="pm-time-end">– 11:00am</span></div>
+      <div class="pm-dot-col"><div class="pm-dot"></div><div class="pm-line"></div></div>
+      <div class="pm-content-col">
+        <div class="pm-activity">Remarks by Special Guest of Honour</div>
+        <div class="pm-facilitator">Mummy Julie Onyeabor</div>
+      </div>
+    </div>
+
+    <div class="pm-row highlight">
+      <div class="pm-time-col"><span class="pm-time-start">11:00am</span><span class="pm-time-end">– 12:00nn</span></div>
+      <div class="pm-dot-col"><div class="pm-dot"></div><div class="pm-line"></div></div>
+      <div class="pm-content-col">
+        <div class="pm-activity">Keynote Address — <em>The Girlie Vibe Check</em></div>
+        <div class="pm-facilitator">Dr Chiagozikam Aniweta</div>
+      </div>
+    </div>
+
+    <div class="pm-section-label">☀️ </div>
+
+    <div class="pm-row highlight">
+      <div class="pm-time-col"><span class="pm-time-start">12:00nn</span><span class="pm-time-end">– 1:00pm</span></div>
+      <div class="pm-dot-col"><div class="pm-dot"></div><div class="pm-line"></div></div>
+      <div class="pm-content-col">
+        <div class="pm-activity">Seminar — <em>Who Low Vibe Help?</em></div>
+        <div class="pm-facilitator">Dr Asabe Omokaro</div>
+      </div>
+    </div>
+
+    <div class="pm-row highlight">
+      <div class="pm-time-col"><span class="pm-time-start">1:00pm</span><span class="pm-time-end">– 2:00pm</span></div>
+      <div class="pm-dot-col"><div class="pm-dot"></div><div class="pm-line"></div></div>
+      <div class="pm-content-col">
+        <div class="pm-activity">Panel Discussion — <em>My Girlie Vibes</em></div>
+        <div class="pm-facilitator">Panelists</div>
+      </div>
+    </div>
+
+    <div class="pm-row break-row">
+      <div class="pm-time-col"><span class="pm-time-start" style="color:#ffd460;">2:00pm</span><span class="pm-time-end">– 3:00pm</span></div>
+      <div class="pm-dot-col"><div class="pm-dot"></div><div class="pm-line"></div></div>
+      <div class="pm-content-col">
+        <div class="pm-activity" style="color:#ffd460;">🍽️ Lunch &amp; 'Chakam' Break</div>
+        <div class="pm-facilitator">Free lunch for all!</div>
+      </div>
+    </div>
+
+    <div class="pm-row">
+      <div class="pm-time-col"><span class="pm-time-start">3:00pm</span><span class="pm-time-end">– 3:30pm</span></div>
+      <div class="pm-dot-col"><div class="pm-dot"></div><div class="pm-line"></div></div>
+      <div class="pm-content-col">
+        <div class="pm-activity">2nd Early Bird Gifts, Gift Presentation &amp; Spoken Word</div>
+        <div class="pm-facilitator">Moderators</div>
+      </div>
+    </div>
+
+    <div class="pm-section-label">🌇</div>
+
+    <div class="pm-row highlight">
+      <div class="pm-time-col"><span class="pm-time-start">3:30pm</span><span class="pm-time-end">– 4:30pm</span></div>
+      <div class="pm-dot-col"><div class="pm-dot"></div><div class="pm-line"></div></div>
+      <div class="pm-content-col">
+        <div class="pm-activity">Seminar — <em>If E Reach Your Turn…</em></div>
+        <div class="pm-facilitator">Mummy Blessing Opara</div>
+      </div>
+    </div>
+
+    <div class="pm-row">
+      <div class="pm-time-col"><span class="pm-time-start">4:30pm</span><span class="pm-time-end">– 4:55pm</span></div>
+      <div class="pm-dot-col"><div class="pm-dot"></div><div class="pm-line"></div></div>
+      <div class="pm-content-col">
+        <div class="pm-activity">3rd Early Bird Draws &amp; Presentation of Gifts</div>
+        <div class="pm-facilitator">Moderator</div>
+      </div>
+    </div>
+
+    <div class="pm-row">
+      <div class="pm-time-col"><span class="pm-time-start">4:55pm</span><span class="pm-time-end">– 5:00pm</span></div>
+      <div class="pm-dot-col"><div class="pm-dot"></div></div>
+      <div class="pm-content-col">
+        <div class="pm-activity">Closing</div>
+        <div class="pm-facilitator">Mummy Betty Akaolisa</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="pm-footer">
+    <div class="pm-footer-icon">🎟️</div>
+    <div class="pm-footer-text">
+      Register at <strong>https://bit.ly/4880qLI</strong> · Early bird prizes: phones, accessories &amp; more!<br>
+      Enquiries: <strong>0803 236 7292</strong> · <strong>0806 357 2308</strong>
+    </div>
+  </div>
+
+  <div class="pm-wcf">Powered by Watchman Campus Fellowship, Lagos</div>
+</div>
+
+</body>
+</html>
